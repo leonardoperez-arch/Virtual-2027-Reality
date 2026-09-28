@@ -17,7 +17,7 @@ public class Laberinto : MonoBehaviour
     public float minDistanceFromEntrance = 3f;
 
     //Agentes AI
-    List<NavMeshAgent> agents = new();
+    public List<NavMeshAgent> agents = new();
 
     NavMeshTriangulation triangulation;
     Vector3 entrancePos;
@@ -45,12 +45,48 @@ public class Laberinto : MonoBehaviour
         winCanvas.SetActive(false);
 
         //Encontrar a los enemigos
+        FindAllEnemies();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (gameWon) return;
+        Vector3 playerPos = player.transform.position;
 
+        bool playerCaught = false;
+
+        foreach (var agent in agents)
+        {
+            if (!agent.enabled) continue;
+            if ((agent.transform.position - playerPos).sqrMagnitude < detectionRange)
+            {
+                playerCaught = true;
+                break;
+            }
+        }
+
+        if (playerCaught)
+        {
+            TeleportPlayerToEntrance();
+            RelocateNPC();
+            return;
+        }
+
+        //El jugador llega al area de salida
+        if((playerPos - exit.position).sqrMagnitude < exitRangeSqr)
+        {
+            WinGame();
+            return;
+        }
+
+        foreach (var agent in agents)
+        {
+            if (agent.enabled && !agent.isStopped)
+            {
+                agent.SetDestination(playerPos);
+            }
+        }
     }
 
     void TeleportPlayerToEntrance()
@@ -79,6 +115,49 @@ public class Laberinto : MonoBehaviour
         }
 
         winCanvas.SetActive(true);
+    }
+
+    //Metodo para posicionar a los enemigos
+    void RelocateNPC()
+    {
+        if (triangulation.vertices.Length == 0)
+        {
+            return;
+        }
+        foreach(var agent in agents)
+        {
+            agent.enabled = false;
+            agent.transform.position = GetValidRandomPosition();
+            agent.enabled = true;
+        }
+    }
+
+    Vector3 GetValidRandomPosition()
+    {
+        Vector3 pos;
+
+        do 
+        { 
+            int t = random.Next(0, triangulation.indices.Length/3)*3;
+
+            Vector3 v1 = triangulation.vertices[triangulation.indices[t]];
+            Vector3 v2 = triangulation.vertices[triangulation.indices[t + 1]];
+            Vector3 v3 = triangulation.vertices[triangulation.indices[t + 2]];
+
+            float r1 = (float)random.NextDouble();
+            float r2 = (float)random.NextDouble();
+
+            if (r1 + r2 > 1f)
+            {
+                r1 = 1f - r1;
+                r2 = 1f - r2;
+            }
+            pos = v1 + r1 * (v2 - v1) + r2 * (v3 - v1);
+
+
+        }
+        while ((pos - entrancePos).sqrMagnitude < minDistanceSqr);
+        return pos;
     }
 
     //Encontrar todos los enemigos
