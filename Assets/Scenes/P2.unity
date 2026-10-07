@@ -1233,7 +1233,7 @@ MonoBehaviour:
   chatText: {fileID: 906352631}
   enviarBoton: {fileID: 356971210}
   animator: {fileID: 1796673391}
-  apiKey: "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\r"
+  apiKey: "\n\r"
 --- !u!4 &1045544692
 Transform:
   m_ObjectHideFlags: 0
