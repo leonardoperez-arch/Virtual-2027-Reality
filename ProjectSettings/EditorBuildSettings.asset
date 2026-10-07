@@ -18,7 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Laberinto.unity
     guid: 1163c3a3090f4d44a95adb80b1faeb54
   m_configObjects:
+    UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 7cf73670db3a443448953f4e460db6b6, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 1ef49a9be3288ac4b9ad151f8639cef6, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: c350363f4c9bf3343b5a49c755faf2af, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: a40a63fcc078069418ab8af134bc695a, type: 2}
   m_UseUCBPForAssetBundles: 0
